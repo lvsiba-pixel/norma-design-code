@@ -3441,3 +3441,4 @@ document.addEventListener('keydown', function(e){ if (e.key === 'Escape') docume
 - На мобилке колонки в одну, видео под текстом, высота `clamp(480px,140vw,600px)`.
 - Просмотрщик артефактов блокирует чужие фреймы. Поэтому слушатель `securitypolicyviolation` заменяет пустую рамку тёмной карточкой: белый круг ▶ и «Смотреть ролик на YouTube →» в новой вкладке. На сайте играет сам ролик.
 - Заголовок раздела = пункт меню («Глина»), пункт добавить в навигацию.
+- Дополнение 04.12: ролик заполняет карточку целиком без тёмных полей (как object-fit:cover): у `.m-video` `container-type:size`, у iframe `position:absolute`, центр через translate, `width:max(100cqw,calc(100cqh*9/16))`, `height:max(100cqh,calc(100cqw*16/9))`. Субтитры плеера выключены: `cc_load_policy=0&iv_load_policy=3&enablejsapi=1` и команда `unloadModule('captions')` через postMessage после загрузки. Надписи, зашитые в сам ролик, так не убрать, только другим роликом.
